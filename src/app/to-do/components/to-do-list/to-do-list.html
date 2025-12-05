@@ -1,0 +1,25 @@
+<h2>პროდუქტების სია</h2>
+
+@if (loading) {
+  <p>იტვირთება...</p>
+}
+
+@if (!loading && products.length === 0) {
+  <p>პროდუქტები ვერ მოიძებნა</p>
+}
+
+@if (!loading && products.length > 0) {
+  <div>
+    @for (item of products; track item.id) {
+      <div style="border:1px solid #ccc; padding:10px; margin:10px;">
+        <h3>{{ item.name }}</h3>
+        <p>ფასი: {{ item.price }} ₾</p>
+        <p>სიცხარე: {{item.spiciness}}</p>
+        @if (item.image) {
+         <img src="{{item.image}}" alt="{{item.name}}">
+        }
+      </div>
+    }
+  </div>
+}
+
